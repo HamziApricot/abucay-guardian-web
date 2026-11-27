@@ -1,0 +1,101 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-abyss: #090D16;
+  --color-panel: #0F1624;
+  --color-crimson: #f50000;
+  --color-brand-red: #f50000;
+  --color-brand-blue: #0cc0df;
+  --color-amber-alert: #0cc0df;
+}
+
+@layer base {
+  html {
+    background-color: #090D16;
+    color: #F1F5F9;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Lenis recommended smooth-scroll styling */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Subtle tactical grid backdrop */
+.bg-tactical-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* MapLibre dark control overrides */
+.maplibregl-ctrl-group {
+  background: rgba(15, 22, 36, 0.88) !important;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(148, 163, 184, 0.18) !important;
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.7) !important;
+}
+
+.maplibregl-ctrl-group button {
+  filter: invert(0.92) hue-rotate(180deg);
+}
+
+.maplibregl-popup-content {
+  background: rgba(9, 13, 22, 0.94) !important;
+  color: #F1F5F9 !important;
+  border: 1px solid rgba(12, 192, 223, 0.45);
+  border-radius: 12px !important;
+  padding: 12px 14px !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65) !important;
+  backdrop-filter: blur(12px);
+}
+
+.maplibregl-popup-tip {
+  border-top-color: rgba(9, 13, 22, 0.94) !important;
+  border-bottom-color: rgba(9, 13, 22, 0.94) !important;
+}
+
+@keyframes radarRing {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.3);
+    opacity: 0;
+  }
+}
+
+.animate-radar-ring {
+  animation: radarRing 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-radar-ring {
+    animation: none;
+  }
+}

@@ -1,0 +1,8 @@
+kind: wasmer.io/App.v0
+owner: aprijunro
+name: abucay-guardian
+package: .
+
+cdn_cache:
+  enabled: true
+app_id: da_nzrI7tJUa3D0

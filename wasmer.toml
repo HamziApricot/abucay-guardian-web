@@ -1,0 +1,18 @@
+[package]
+name = "abucay-guardian"
+version = "0.1.0"
+private = true
+
+[dependencies]
+"wasmer/static-web-server" = "*"
+
+[fs]
+"/public" = "dist"
+
+[[command]]
+name = "run"
+module = "wasmer/static-web-server:webserver"
+runner = "wasi"
+
+[command.annotations.wasi]
+main-args = ["--root", "/public", "--page404", "/public/index.html"]
